@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Marina Beauty | איפור קבוע וקוסמטולוגיה בחולון</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/hebrew-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/hebrew-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/hebrew-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/secular-one@5/hebrew-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/secular-one@5/latin-400.css">
+<style>
+:root{
+  --ink:#2A1033; --ink-2:#5B4463;
+  --pink:#FF3D7F; --coral:#FF7A59; --peach:#FFC46B;
+  --lilac:#A98BFF; --mint:#22D3A6; --sky:#5CC8FF;
+  --bg:#FFF8F3; --card:#FFFFFF; --line:#F2E4EA;
+  --grad:linear-gradient(120deg,var(--pink),var(--coral) 55%,var(--peach));
+  --r:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:Rubik,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,.display{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,48px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14px;color:var(--pink);background:#FFE6EF;padding:6px 14px;border-radius:99px}
+.lead{color:var(--ink-2);font-size:18px;max-width:560px}
+section{padding:88px 0}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.sec-head.center{align-items:center;text-align:center}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 16px Rubik,sans-serif;padding:15px 26px;border-radius:99px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 28px -8px rgba(255,61,127,.6)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 10px 28px -10px rgba(37,211,102,.7)}
+.btn svg{width:20px;height:20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,243,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,228,234,.7)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font:400 22px "Secular One";transform:rotate(-6deg)}
+.logo b{font:400 20px "Secular One";display:block;line-height:1}
+.logo small{font-size:12px;color:var(--ink-2)}
+.menu{display:flex;gap:4px;list-style:none}
+.menu a{padding:8px 14px;border-radius:99px;font-size:15px;font-weight:500;transition:background .2s}
+.menu a:hover{background:#FFE6EF;color:var(--pink)}
+.nav .btn{padding:11px 20px;font-size:15px}
+.burger{display:none;width:44px;height:44px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px}
+
+/* hero */
+.hero{position:relative;padding:56px 0 80px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1}
+.b1{width:420px;height:420px;background:var(--peach);top:-120px;left:-80px}
+.b2{width:380px;height:380px;background:#FFB3CF;top:120px;left:30%}
+.b3{width:300px;height:300px;background:#CDBDFF;bottom:-80px;right:-60px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,76px);margin:18px 0}
+.hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:20px;padding:14px 20px;box-shadow:0 8px 30px -14px rgba(42,16,51,.25);display:flex;align-items:center;gap:12px}
+.stat b{font:400 30px "Secular One";color:var(--pink)}
+.stat:nth-child(2) b{color:var(--lilac)}
+.stat:nth-child(3) b{color:var(--mint)}
+.stat span{font-size:14px;color:var(--ink-2);line-height:1.3}
+
+.collage{position:relative;height:540px}
+.tile{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(42,16,51,.45);background-size:cover;background-position:center}
+.tile img{width:100%;height:100%;object-fit:cover}
+.t1{width:62%;height:70%;top:0;right:0;transform:rotate(3deg)}
+.t2{width:46%;height:42%;bottom:0;right:8%;transform:rotate(-5deg)}
+.t3{width:42%;height:46%;top:22%;left:0;transform:rotate(-2deg)}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:10px 16px;font-weight:500;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px -12px rgba(42,16,51,.35);animation:float 5s ease-in-out infinite}
+.chip i{width:10px;height:10px;border-radius:50%;display:block}
+.c1{top:6%;left:8%}
+.c2{bottom:12%;left:2%;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* fallback art when photos don't load */
+.art{width:100%;height:100%;display:grid;place-items:center}
+.art svg{width:55%;height:auto;opacity:.95}
+.art-brow{background:linear-gradient(140deg,#FFD9B3,#FF9F80)}
+.art-lips{background:linear-gradient(140deg,#FF8FB5,#FF3D7F)}
+.art-eye{background:linear-gradient(140deg,#C9B8FF,#7FB9FF)}
+.art-face{background:linear-gradient(140deg,#B8F3E2,#5CD9B6)}
+.art-laser{background:linear-gradient(140deg,#FFE29A,#FFB15C)}
+
+/* marquee */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg) scale(1.03)}
+.marquee-track{display:flex;gap:40px;white-space:nowrap;animation:scroll 28s linear infinite;font:400 22px "Secular One"}
+.marquee-track span{display:flex;align-items:center;gap:40px}
+.marquee-track span::after{content:"✦";color:var(--peach)}
+@keyframes scroll{to{transform:translateX(50%)}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;box-shadow:0 2px 0 var(--line)}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(42,16,51,.4)}
+.svc-img{height:210px;position:relative;overflow:hidden}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.svc:hover .svc-img img{transform:scale(1.06)}
+.svc-num{position:absolute;top:14px;right:14px;background:#fff;border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px}
+.svc-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc h3{font-size:21px;font-weight:700}
+.svc p{color:var(--ink-2);font-size:15px;flex:1}
+.svc .more{font-weight:500;color:var(--pink);display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+.svc.wide{grid-column:span 1}
+.svc-cta{background:var(--grad);color:#fff;border-radius:var(--r);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.svc-cta h3{font:400 30px "Secular One";line-height:1.15}
+.svc-cta .btn{background:#fff;color:var(--pink);align-self:flex-start}
+
+/* about */
+.about{background:#fff;border-radius:40px;margin-inline:20px}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:var(--grad)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.portrait .badge{position:absolute;bottom:18px;right:18px;left:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.portrait .badge b{font:400 20px "Secular One"}
+.portrait .badge span{font-size:13px;color:var(--ink-2)}
+.about h2{margin:14px 0 18px}
+.about p{color:var(--ink-2);font-size:17px;margin-bottom:12px}
+.quote{font:400 24px "Secular One";color:var(--ink);border-right:4px solid var(--pink);padding-right:16px;margin:22px 0}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.dd{border-radius:20px;padding:18px 20px}
+.dd.yes{background:#E3FBF4}
+.dd.no{background:#FFECEF}
+.dd h4{font-size:16px;margin-bottom:10px}
+.dd ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.dd li{display:flex;gap:8px;align-items:flex-start}
+.dd li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+.dd.yes li::before{content:"✓";background:var(--mint)}
+.dd.no li::before{content:"✕";background:var(--pink)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:26px 20px;position:relative;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font:400 22px "Secular One";color:#fff;margin-bottom:16px}
+.step:nth-child(1)::before{background:var(--pink)}
+.step:nth-child(2)::before{background:var(--coral)}
+.step:nth-child(3)::before{background:var(--peach)}
+.step:nth-child(4)::before{background:var(--lilac)}
+.step:nth-child(5)::before{background:var(--mint)}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--ink-2)}
+
+/* for whom */
+.fit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fit-card{border-radius:var(--r);padding:28px 22px;color:var(--ink)}
+.fit-card:nth-child(1){background:#FFE6EF}
+.fit-card:nth-child(2){background:#FFF0D6}
+.fit-card:nth-child(3){background:#EEE8FF}
+.fit-card:nth-child(4){background:#DFFAF2}
+.fit-card .emoji{font-size:30px;margin-bottom:14px}
+.fit-card h3{font-size:18px;margin-bottom:8px}
+.fit-card p{font-size:15px;color:var(--ink-2)}
+
+/* benefits */
+.benefits-band{background:var(--ink);color:#fff;border-radius:40px;margin-inline:20px}
+.benefits-band .eyebrow{background:rgba(255,255,255,.1);color:var(--peach)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ben{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:background .2s}
+.ben:hover{background:rgba(255,255,255,.12)}
+.ben .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.ben h3{font-size:18px;margin-bottom:4px}
+.ben p{font-size:14px;color:#D9C9DE}
+
+/* gallery */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.filters button{font:500 15px Rubik;padding:10px 20px;border-radius:99px;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;color:var(--ink);transition:all .2s}
+.filters button.on{background:var(--ink);color:#fff;box-shadow:none}
+.gallery{columns:4 220px;column-gap:14px}
+.g{break-inside:avoid;margin-bottom:14px;border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in;background:#fff}
+.g img{width:100%;transition:transform .4s}
+.g:hover img{transform:scale(1.04)}
+.g .tag{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:500}
+.g .art{aspect-ratio:1}
+.g.hide{display:none}
+
+/* testimonial */
+.testi{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.tq{background:var(--grad);color:#fff;border-radius:32px;padding:40px;position:relative;overflow:hidden}
+.tq::before{content:"”";position:absolute;top:-40px;left:20px;font:400 220px "Secular One";opacity:.2}
+.tq .stars{font-size:20px;letter-spacing:3px;margin-bottom:16px}
+.tq blockquote{font:400 26px/1.35 "Secular One";margin-bottom:22px;position:relative}
+.tq cite{font-style:normal;font-weight:500}
+.tq cite span{display:block;font-weight:400;opacity:.85;font-size:14px}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:#fff;border-radius:18px;padding:18px 22px}
+.faq summary{font-weight:500;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:#FFE6EF;color:var(--pink);display:grid;place-items:center;font-size:20px;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--ink-2);margin-top:10px;font-size:15px}
+
+/* contact */
+.contact{background:var(--grad);border-radius:40px;margin-inline:20px;color:#fff;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,.12);left:-150px;bottom:-250px}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:1}
+.contact h2{font-size:clamp(36px,6vw,60px);margin:14px 0}
+.contact .eyebrow{background:rgba(255,255,255,.2);color:#fff}
+.contact p{font-size:18px;opacity:.92;margin-bottom:28px}
+.contact .ctas .btn-ghost{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.info{background:#fff;color:var(--ink);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.info-row{display:flex;gap:14px;align-items:center}
+.info-row .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.info-row small{display:block;color:var(--ink-2);font-size:13px}
+.info-row b{font-size:17px;font-weight:500}
+
+footer{padding:48px 0 120px;color:var(--ink-2);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a:hover{color:var(--pink)}
+
+/* mobile sticky bar */
+.mbar{display:none;position:fixed;bottom:14px;left:14px;right:14px;z-index:60;background:rgba(42,16,51,.92);backdrop-filter:blur(12px);border-radius:22px;padding:8px;gap:8px}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:16px;font-weight:500;color:#fff}
+.mbar a:first-child{background:#25D366}
+.mbar a:last-child{background:rgba(255,255,255,.12)}
+.mbar svg{width:18px;height:18px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(42,16,51,.9);z-index:100;display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-height:85vh;border-radius:20px}
+
+/* mobile drawer */
+.drawer{position:fixed;inset:0;z-index:90;background:var(--bg);padding:24px;display:none;flex-direction:column;gap:8px}
+.drawer.open{display:flex}
+.drawer a{font:400 30px "Secular One";padding:10px 0;border-bottom:1px solid var(--line)}
+.drawer .close{align-self:flex-start;font-size:28px;background:none;border:0;cursor:pointer;color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .menu,.nav .btn{display:none}
+  .burger{display:block}
+  .hero-grid,.about-grid,.contact-grid,.testi{grid-template-columns:1fr}
+  .collage{height:420px;order:-1}
+  .services{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:10px}
+  .step{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:18px}
+  .step::before{grid-row:span 2;margin:0}
+  .fit{grid-template-columns:1fr 1fr}
+  .benefits{grid-template-columns:1fr 1fr}
+  .mbar{display:flex}
+  section{padding:64px 0}
+  .about,.benefits-band,.contact{margin-inline:10px;border-radius:30px}
+}
+@media (max-width:600px){
+  .services,.fit,.benefits,.dodont{grid-template-columns:1fr}
+  .services{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 12px}
+  .svc,.svc-cta{flex:0 0 82%;scroll-snap-align:center}
+  .collage{height:360px}
+  .hero{padding-top:28px}
+  .stat{flex:1;min-width:0;padding:12px 14px}
+  .stat b{font-size:24px}
+  .tq{padding:30px}
+  .tq blockquote{font-size:21px}
+  .gallery{columns:2;column-gap:10px}
+  .g{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark">M</span>
+      <span><b>Marina Beauty</b><small>איפור קבוע · קוסמטולוגיה</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#services">טיפולים</a></li>
+      <li><a href="#about">על מרינה</a></li>
+      <li><a href="#process">איך זה עובד</a></li>
+      <li><a href="#gallery">עבודות</a></li>
+      <li><a href="#faq">שאלות</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://wa.me/972545583073" target="_blank" rel="noopener">לקביעת ייעוץ</a>
+    <button class="burger" aria-label="תפריט" onclick="drawer.classList.add('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <button class="close" aria-label="סגירה" onclick="drawer.classList.remove('open')">✕</button>
+  <a href="#services" onclick="drawer.classList.remove('open')">טיפולים</a>
+  <a href="#about" onclick="drawer.classList.remove('open')">על מרינה</a>
+  <a href="#process" onclick="drawer.classList.remove('open')">איך זה עובד</a>
+  <a href="#gallery" onclick="drawer.classList.remove('open')">עבודות</a>
+  <a href="#faq" onclick="drawer.classList.remove('open')">שאלות נפוצות</a>
+  <a href="#contact" onclick="drawer.classList.remove('open')">צרי קשר</a>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">✦ סטודיו פרטי בחולון</span>
+      <h1>להתעורר <span class="hl">מוכנה.</span><br>כל בוקר.</h1>
+      <p class="lead">איפור קבוע לגבות, שפתיים ועפעפיים שנראה טבעי, נשאר יפה לאורך זמן ומותאם בדיוק לעור שלך. בלי גוונים מוזרים ובלי הפתעות.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/972545583073" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          לייעוץ בוואטסאפ
+        </a>
+        <a class="btn btn-ghost" href="#gallery">לראות עבודות</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>+20</b><span>שנות<br>ניסיון</span></div>
+        <div class="stat"><b>+650</b><span>לקוחות<br>מרוצות</span></div>
+        <div class="stat"><b>100%</b><span>ללא<br>כאב</span></div>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="tile t1"><img data-src="img/brow-02.jpg" data-art="brow" alt=""></div>
+      <div class="tile t3"><img data-src="img/lips-02.jpg" data-art="lips" alt=""></div>
+      <div class="tile t2"><img data-src="img/eye-02.jpg" data-art="eye" alt=""></div>
+      <div class="chip c1"><i style="background:var(--mint)"></i>פיגמנטים היפואלרגניים</div>
+      <div class="chip c2"><i style="background:var(--pink)"></i>סקיצה לפני כל טיפול</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>גבות טבעיות</span><span>שפתיים בגוון מושלם</span><span>קו עפעף עדין</span><span>טיפולי פנים</span><span>תיקון עבודות כושלות</span>
+  <span>גבות טבעיות</span><span>שפתיים בגוון מושלם</span><span>קו עפעף עדין</span><span>טיפולי פנים</span><span>תיקון עבודות כושלות</span>
+</div></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">הטיפולים</span>
+      <h2>מה נעשה יחד?</h2>
+      <p class="lead">כל טיפול מתוכנן לפי סוג העור, מבנה הפנים והמראה שאת אוהבת.</p>
+    </div>
+    <div class="services">
+      <a class="svc reveal" href="#contact">
+        <div class="svc-img"><img data-src="img/brow-13.jpg" data-art="brow" alt="גבות לאחר איפור קבוע"><span class="svc-num">01</span></div>
+        <div class="svc-body"><h3>איפור קבוע לגבות</h3><p>גבות מלאות ורכות במראה טבעי, בגוון שלא מאפיר ולא מאדים עם הזמן.</p><span class="more">לפרטים ←</span></div>
+      </a>
+      <a class="svc reveal" href="#contact">
+        <div class="svc-img"><img data-src="img/lips-03.jpg" data-art="lips" alt="שפתיים לאחר איפור קבוע"><span class="svc-num">02</span></div>
+        <div class="svc-body"><h3>איפור קבוע לשפתיים</h3><p>קו מוגדר וצבע רענן, מותאמים למבנה ולגוון הטבעי של השפתיים שלך.</p><span class="more">לפרטים ←</span></div>
+      </a>
+      <a class="svc reveal" href="#contact">
+        <div class="svc-img"><img data-src="img/eye-01.jpg" data-art="eye" alt="קו עפעף לאחר איפור קבוע"><span class="svc-num">03</span></div>
+        <div class="svc-body"><h3>איפור קבוע לעפעפיים</h3><p>מבט מודגש וקו נקי לאורך הריסים, בלי הכבדה ובלי קווים גסים.</p><span class="more">לפרטים ←</span></div>
+      </a>
+      <a class="svc reveal" href="#contact">
+        <div class="svc-img"><img data-src="img/svc-cosmetology.jpg" data-art="face" alt="טיפול פנים"><span class="svc-num">04</span></div>
+        <div class="svc-body"><h3>טיפולי קוסמטולוגיה</h3><p>טיפול מקיף לעור הפנים שמכוון לעור בריא, זוהר ומאוזן.</p><span class="more">לפרטים ←</span></div>
+      </a>
+      <a class="svc reveal" href="#contact">
+        <div class="svc-img"><img data-src="img/svc-removal.jpg" data-art="laser" alt="הסרת איפור קבוע"><span class="svc-num">05</span></div>
+        <div class="svc-body"><h3>הסרה ותיקון</h3><p>הסרה בטוחה של איפור קבוע לא מוצלח, תוך שמירה על בריאות העור.</p><span class="more">לפרטים ←</span></div>
+      </a>
+      <div class="svc-cta reveal">
+        <h3>לא בטוחה מה מתאים לך?</h3>
+        <p>ייעוץ ראשוני עם ניתוח עור, ונבנה יחד את התוכנית.</p>
+        <a class="btn" href="https://wa.me/972545583073" target="_blank" rel="noopener">שלחי הודעה ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div class="portrait reveal">
+      <img data-src="img/marina.jpg" data-art="brow" alt="מרינה יוריסט">
+      <div class="badge"><div><b>מרינה יוריסט</b><span>קוסמטולוגית מוסמכת</span></div><span>+20 שנה ✦</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">נעים להכיר</span>
+      <h2>אני לא רק עובדת עם פיגמנט. אני עובדת עם העור.</h2>
+      <p>קוסמטולוגית מוסמכת עם יותר מ־20 שנות ניסיון ורקע רפואי, בסטודיו פרטי בחולון.</p>
+      <p>אני לא "מציירת" על העור. אני מבינה איך הוא יתנהג בעוד חודשים ושנים, ומתכננת בהתאם.</p>
+      <div class="quote">עור בריא ותוצאה צפויה. זה כל הסוד.</div>
+      <div class="dodont">
+        <div class="dd yes"><h4>מה כן</h4><ul><li>צורה וצבע שנבחרים במיוחד בשבילך</li><li>התחשבות בסוג העור ובמבנה הפנים</li><li>רק טכניקות בטוחות ומוכחות</li></ul></div>
+        <div class="dd no"><h4>מה לא</h4><ul><li>גבות ירוקות, סגולות או אדומות</li><li>עבודה בלי ניתוח עור</li><li>העתקת תבניות</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">התהליך</span>
+      <h2>5 צעדים פשוטים לתוצאה מושלמת</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>ייעוץ וניתוח עור</h3><p>מכירות, בודקות את העור ומדברות על הציפיות.</p></div>
+      <div class="step reveal"><h3>בחירת צורה וצבע</h3><p>סקיצה וגוון שמתאימים בדיוק לפנים שלך.</p></div>
+      <div class="step reveal"><h3>הטיפול</h3><p>בסביבה סטרילית, בנוחות ובלי כאב.</p></div>
+      <div class="step reveal"><h3>הנחיות החלמה</h3><p>הוראות ברורות לתוצאה הכי טובה.</p></div>
+      <div class="step reveal"><h3>ליווי אחרי</h3><p>זמינה לכל שאלה, גם אחרי הטיפול.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">זה בשבילך אם...</span><h2>למי זה מתאים?</h2></div>
+    <div class="fit">
+      <div class="fit-card reveal"><div class="emoji">🌿</div><h3>את רוצה מראה טבעי</h3><p>תוצאה עדינה שמשתלבת בפנים, לא "צועקת".</p></div>
+      <div class="fit-card reveal"><div class="emoji">🔁</div><h3>היה לך ניסיון לא מוצלח</h3><p>מתקנת עבודות ומחזירה את הביטחון.</p></div>
+      <div class="fit-card reveal"><div class="emoji">⏳</div><h3>חשוב לך שזה יחזיק</h3><p>עבודה לטווח ארוך, לא טרנד חולף.</p></div>
+      <div class="fit-card reveal"><div class="emoji">🤍</div><h3>את רוצה לסמוך על מומחית</h3><p>מישהי שחושבת גם על בריאות העור שלך.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-band">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">למה אצלי</span><h2>שקט נפשי, מהרגע הראשון</h2></div>
+    <div class="benefits">
+      <div class="ben reveal"><div class="ic" style="background:var(--pink)">🩺</div><div><h3>רקע רפואי</h3><p>הבנה מעמיקה של העור ושל תהליך ההחלמה.</p></div></div>
+      <div class="ben reveal"><div class="ic" style="background:var(--coral)">😌</div><div><h3>100% ללא כאב</h3><p>טכניקות ואמצעים מתקדמים לנוחות מלאה.</p></div></div>
+      <div class="ben reveal"><div class="ic" style="background:var(--peach)">🧼</div><div><h3>סטרילי = בטוח</h3><p>עמידה בתקני סטריליות מחמירים.</p></div></div>
+      <div class="ben reveal"><div class="ic" style="background:var(--lilac)">💧</div><div><h3>חומרים היפואלרגניים</h3><p>רק פיגמנטים איכותיים ובטוחים.</p></div></div>
+      <div class="ben reveal"><div class="ic" style="background:var(--mint)">✨</div><div><h3>גישה אישית</h3><p>הכל מותאם לך, בלי תבניות.</p></div></div>
+      <div class="ben reveal"><div class="ic" style="background:var(--sky)">✏️</div><div><h3>סקיצה לפני הטיפול</h3><p>רואה את התוצאה לפני שמתחילים.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow">עבודות</span><h2>התוצאות מדברות</h2></div>
+    <div class="filters" role="group" aria-label="סינון עבודות">
+      <button class="on" data-f="all">הכל</button>
+      <button data-f="brows">גבות</button>
+      <button data-f="lips">שפתיים</button>
+      <button data-f="eyeliner">עפעפיים</button>
+    </div>
+    <div class="gallery" id="gal"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL + FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap testi">
+    <div class="tq reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>מרינה פשוט קסומה! הגבות שלי נראות כל כך טבעיות, אף אחד לא מאמין שזה איפור קבוע. ממליצה בחום!</blockquote>
+      <cite>שרה כ.<span>איפור קבוע לגבות</span></cite>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">שאלות נפוצות</span>
+      <h2 style="margin:14px 0 22px">יש לך שאלה?</h2>
+      <div class="faq">
+        <details open><summary>זה כואב?</summary><p>הטיפול מתבצע בטכניקות ובאמצעים מתקדמים, כך שהוא ללא כאב.</p></details>
+        <details><summary>איך קובעים תור?</summary><p>מתחילים בפגישת ייעוץ: מנתחות את העור, בוחרות צורה וצבע, ורק אז קובעות את הטיפול.</p></details>
+        <details><summary>הגבות לא יהפכו לירוקות או אדומות?</summary><p>לא. אני בוחרת פיגמנטים לפי סוג העור כדי שהגוון יישאר טבעי וידהה יפה עם הזמן.</p></details>
+        <details><summary>עשיתי איפור קבוע ולא אהבתי. אפשר לתקן?</summary><p>כן. אני מסירה ומתקנת עבודות לא מוצלחות בצורה בטוחה, תוך שמירה על בריאות העור.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">✦ מוכנה?</span>
+      <h2>בואי נתחיל בשיחה.</h2>
+      <p>שלחי הודעה, נקבע ייעוץ ראשוני ונבנה יחד את המראה שלך.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/972545583073" target="_blank" rel="noopener">וואטסאפ</a>
+        <a class="btn btn-ghost" href="tel:+972545583073">התקשרי עכשיו</a>
+      </div>
+    </div>
+    <div class="info">
+      <a class="info-row" href="tel:+972545583073"><span class="ic" style="background:#FFE6EF">📞</span><span><small>טלפון</small><b dir="ltr">054-558-30-73</b></span></a>
+      <a class="info-row" href="https://www.google.com/maps/search/?api=1&query=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%93%D7%A8%D7%92%D7%AA%20%D7%97%D7%95%D7%9C%D7%95%D7%9F" target="_blank" rel="noopener"><span class="ic" style="background:#FFF0D6">📍</span><span><small>כתובת</small><b>קניון דרגת, חולון</b></span></a>
+      <div class="info-row"><span class="ic" style="background:#DFFAF2">🗓️</span><span><small>תיאום תורים</small><b>לאחר ייעוץ מקדים</b></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="logo-mark">M</span><span><b>Marina Beauty</b><small>© 2026 כל הזכויות שמורות</small></span></a>
+    <nav><a href="#services">טיפולים</a><a href="#gallery">עבודות</a><a href="#">הצהרת נגישות</a><a href="#">מדיניות פרטיות</a></nav>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="https://wa.me/972545583073" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>וואטסאפ</a>
+  <a href="tel:+972545583073">📞 התקשרי</a>
+</div>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbimg" alt=""></div>
+
+<script>
+const ART={
+ brow:'<svg viewBox="0 0 200 80" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M10 60 C 60 10, 130 5, 190 40"/></svg>',
+ lips:'<svg viewBox="0 0 200 110" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"><path d="M10 55 C40 20,70 20,100 38 C130 20,160 20,190 55 C150 100,50 100,10 55Z"/><path d="M10 55 C60 62,140 62,190 55"/></svg>',
+ eye:'<svg viewBox="0 0 200 110" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M10 60 C60 0,140 0,190 50 L200 40"/><path d="M10 60 C60 110,140 110,190 50"/><circle cx="100" cy="57" r="22"/></svg>',
+ face:'<svg viewBox="0 0 120 140" fill="none" stroke="#fff" stroke-width="6"><ellipse cx="60" cy="70" rx="44" ry="58"/><path d="M38 60h10M72 60h10M50 98c6 5 14 5 20 0" stroke-linecap="round"/><path d="M95 20l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fff" stroke="none"/></svg>',
+ laser:'<svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="60" cy="60" r="16"/><path d="M60 10v20M60 90v20M10 60h20M90 60h20M25 25l14 14M81 81l14 14M95 25L81 39M39 81L25 95"/></svg>'
+};
+function artDiv(k){const d=document.createElement('div');d.className='art art-'+k;d.innerHTML=ART[k];return d}
+// load real photos; fall back to bright illustrations if blocked
+function loadImg(img){
+  const k=img.dataset.art;
+  img.onerror=()=>img.replaceWith(artDiv(k));
+  img.src=img.dataset.src;
+}
+document.querySelectorAll('img[data-src]').forEach(loadImg);
+document.querySelectorAll('[data-art-static]').forEach(d=>d.innerHTML=ART[d.dataset.artStatic]);
+
+// gallery — close-ups only (no full-face shots)
+const base='img/';
+const items=[
+ ['brows','brow-02.jpg'],['lips','lips-02.jpg'],['eyeliner','eye-02.jpg'],
+ ['brows','brow-17-ba.jpg'],['brows','brow-01.jpg'],['lips','lips-01-ba.jpg'],
+ ['eyeliner','eye-01.jpg'],['brows','brow-06-ba.jpg'],['brows','brow-13.jpg'],
+ ['lips','lips-03.jpg'],['eyeliner','eye-04.jpg'],['brows','brow-07.jpg'],
+ ['brows','brow-10-ba.jpg'],['eyeliner','eye-05.jpg'],['brows','brow-14.jpg'],['brows','brow-05-ba.jpg']
+];
+const label={brows:'גבות',lips:'שפתיים',eyeliner:'עפעפיים'};
+const artFor={brows:'brow',lips:'lips',eyeliner:'eye'};
+const gal=document.getElementById('gal');
+items.forEach(([c,p])=>{
+  const f=document.createElement('figure');f.className='g';f.dataset.c=c;
+  const im=document.createElement('img');im.alt=label[c];
+  im.dataset.src=base+p;im.dataset.art=artFor[c];
+  f.append(im);const t=document.createElement('span');t.className='tag';t.textContent=label[c];f.append(t);
+  f.onclick=()=>{const i=f.querySelector('img');if(i){lbimg.src=i.src;lb.classList.add('open')}};
+  gal.append(f);loadImg(im);
+});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.g').forEach(g=>g.classList.toggle('hide',b.dataset.f!=='all'&&g.dataset.c!==b.dataset.f));
+});
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
